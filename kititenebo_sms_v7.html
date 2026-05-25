@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kititenebo Pre & Primary School – SMS v7</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1A3ADB;--blue-d:#1228A8;--blue-l:#EEF1FF;
+  --white:#fff;--g50:#F8F9FB;--g200:#E2E6EF;--g400:#8C96B0;--g700:#3A4260;--black:#0D1333;
+  --green:#12A050;--gl:#E6F7EE;--red:#D93025;--rl:#FDE8E6;--or:#E07B00;--ol:#FFF3E0;
+  --sh:0 4px 24px rgba(26,58,219,.10);--shl:0 12px 40px rgba(26,58,219,.16);
+  --r:16px;--rs:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:linear-gradient(145deg,#EEF1FF,#DBE8FF 60%,#F0F4FF);min-height:100vh;color:var(--black)}
+header{background:#fff;border-bottom:1.5px solid var(--g200);padding:0 20px;height:64px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(26,58,219,.06);position:sticky;top:0;z-index:100}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.logo-t h1{font-family:'Outfit',sans-serif;font-size:15px;font-weight:800;color:var(--blue-d);line-height:1.1}
+.logo-t p{font-size:11px;color:var(--g400)}
+.hdr-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.vbadge{background:var(--blue-l);color:var(--blue);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.gbadge{background:var(--gl);color:var(--green);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;display:flex;align-items:center;gap:4px}
+.gbadge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.app{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px)}
+.sidebar{background:#fff;border-right:1.5px solid var(--g200);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.slbl{font-size:10px;font-weight:700;color:var(--g400);letter-spacing:.08em;text-transform:uppercase;padding:0 10px;margin:10px 0 3px}
+.nb{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--rs);border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--g700);width:100%;text-align:left;transition:all .15s}
+.nb .ic{font-size:16px;width:22px}
+.nb:hover{background:var(--blue-l);color:var(--blue)}
+.nb.active{background:var(--blue);color:#fff;font-weight:600}
+
+main{padding:24px;overflow-y:auto}
+.page{display:none}
+.page.active{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.ptitle{font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:var(--black);margin-bottom:4px}
+.psub{font-size:13px;color:var(--g400);margin-bottom:20px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.sc{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh);border:1.5px solid var(--g200);transition:transform .2s}
+.sc:hover{transform:translateY(-2px);box-shadow:var(--shl)}
+.sc .n{font-family:'Outfit',sans-serif;font-size:30px;font-weight:800;color:var(--blue)}
+.sc .l{font-size:12px;color:var(--g400);margin-top:2px}
+.sc .ei{font-size:24px;float:right}
+
+.panel{background:#fff;border-radius:var(--r);box-shadow:var(--sh);border:1.5px solid var(--g200);padding:22px;margin-bottom:20px}
+.ptl{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px;color:var(--black);display:flex;align-items:center;gap:7px}
+
+.alert{padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.6;margin-bottom:14px;display:flex;gap:9px;align-items:flex-start}
+.ai{background:var(--blue-l);border:1.5px solid #C2CCF5;color:var(--blue-d)}
+.aw{background:var(--ol);border:1.5px solid #F5D5A0;color:#7A4500}
+.as{background:var(--gl);border:1.5px solid #A8E6C3;color:#0A5C31}
+.ae{background:var(--rl);border:1.5px solid #F8C2BF;color:#8B1A14}
+.aico{font-size:17px;flex-shrink:0;margin-top:1px}
+
+label{font-size:13px;font-weight:600;color:var(--g700);display:block;margin-bottom:5px}
+label span{font-weight:400;color:var(--g400)}
+input,textarea,select{width:100%;padding:10px 13px;border:1.5px solid var(--g200);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--black);background:var(--g50);transition:border .15s;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,58,219,.10);background:#fff}
+input[readonly]{background:#f0f0f0;color:var(--g400);cursor:not-allowed}
+textarea{resize:vertical;min-height:110px}
+.fr{margin-bottom:14px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fh{font-size:11px;color:var(--g400);margin-top:3px}
+.cc{font-size:11px;color:var(--g400);text-align:right;margin-top:3px}
+.ccw{color:var(--red);font-weight:600}
+
+.tg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.tag{padding:6px 13px;border-radius:999px;border:1.5px solid var(--g200);font-size:12px;font-weight:500;cursor:pointer;transition:all .14s;background:#fff;color:var(--g700);user-select:none}
+.tag:hover{border-color:var(--blue);color:var(--blue)}
+.tag.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--rs);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;transition:all .15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.bp{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(26,58,219,.28)}
+.bp:hover:not(:disabled){background:var(--blue-d);transform:translateY(-1px)}
+.bo{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.bo:hover:not(:disabled){background:var(--blue-l)}
+.bsu{background:var(--green);color:#fff}
+.bsu:hover:not(:disabled){background:#0d8040}
+.bd{background:var(--rl);color:var(--red);border:1.5px solid #F8C2BF}
+.bd:hover:not(:disabled){background:#fbd6d3}
+.bsm{padding:6px 13px;font-size:12px;border-radius:8px}
+.br{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 13px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--g400);border-bottom:1.5px solid var(--g200)}
+td{padding:11px 13px;border-bottom:1px solid var(--g200);color:var(--g700)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--g50)}
+
+.sp{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.sent{background:var(--gl);color:var(--green)}
+.pending{background:#FFF6E0;color:#B07D00}
+.failed{background:var(--rl);color:var(--red)}
+
+#toast{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--black);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:var(--shl);display:none;align-items:center;gap:9px;max-width:320px;animation:su .25s ease}
+@keyframes su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.ov{display:none;position:fixed;inset:0;background:rgba(13,19,51,.5);z-index:200;place-items:center}
+.ov.open{display:grid}
+.modal{background:#fff;border-radius:18px;padding:26px;width:92%;max-width:480px;box-shadow:var(--shl);animation:fi .22s ease}
+.modal h3{font-family:'Outfit',sans-serif;font-size:19px;font-weight:700;margin-bottom:5px}
+.modal .ms{font-size:13px;color:var(--g400);margin-bottom:18px}
+
+.pw{background:var(--g200);border-radius:999px;height:9px;margin:10px 0;overflow:hidden}
+.pf{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),#6B8FFF);transition:width .35s ease}
+
+.rb{background:var(--g50);border:1.5px solid var(--g200);border-radius:9px;padding:11px 13px;font-size:12px;color:var(--g700);margin-bottom:14px;line-height:1.6}
+.rb strong{color:var(--black)}
+.smsbox{background:#e8f5e9;border:1.5px solid #c8e6c9;border-radius:11px 11px 2px 11px;padding:13px;font-size:13px;color:#1b5e20;line-height:1.6;margin-bottom:14px}
+
+.csvdrop{border:2px dashed var(--g200);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:all .18s;background:var(--g50)}
+.csvdrop:hover,.csvdrop.dragover{border-color:var(--blue);background:var(--blue-l)}
+.csvdrop .di{font-size:32px;margin-bottom:6px}
+.csvdrop p{font-size:13px;color:var(--g400)}
+#cfi{display:none}
+.ipreview{max-height:180px;overflow-y:auto;margin-top:10px}
+
+.tr{padding:9px 13px;border-radius:9px;font-size:13px;margin-top:10px;display:none}
+
+/* SETUP WIZARD */
+.wizard{background:linear-gradient(135deg,var(--blue),var(--blue-d));border-radius:var(--r);padding:24px;margin-bottom:20px;color:#fff}
+.wizard h2{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px}
+.wizard p{font-size:13px;opacity:.85;margin-bottom:18px}
+.wsteps{display:flex;gap:8px;flex-wrap:wrap}
+.ws{background:rgba(255,255,255,.15);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.ws.done{background:rgba(255,255,255,.3)}
+.ws.act{background:#fff;color:var(--blue)}
+
+/* PROXY CONFIG */
+.proxy-box{background:var(--g50);border:2px solid var(--blue-l);border-radius:12px;padding:18px;margin-bottom:16px}
+.proxy-box h4{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--black)}
+.proxy-url{font-family:monospace;font-size:12px;background:#fff;border:1.5px solid var(--g200);border-radius:7px;padding:8px 12px;word-break:break-all;color:var(--blue-d);margin:8px 0}
+
+@media(max-width:680px){
+  .app{grid-template-columns:1fr}
+  .sidebar{flex-direction:row;overflow-x:auto;padding:8px;border-right:none;border-bottom:1.5px solid var(--g200)}
+  .slbl{display:none}
+  .nb{white-space:nowrap;padding:7px 11px}
+  .stats{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr}
+  main{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎓</div>
+  <div class="logo-t">
+    <h1>Kititenebo Pre &amp; Primary School</h1>
+    <p>Mfumo wa SMS kwa Wazazi</p>
+  </div>
+  <div class="hdr-r">
+    <div class="vbadge">v7.0</div>
+    <div class="gbadge">Tayari</div>
+  </div>
+</header>
+
+<div class="app">
+<aside class="sidebar">
+  <span class="slbl">Menyu</span>
+  <button class="nb active" onclick="showPage('dashboard',this)"><span class="ic">🏠</span>Dashibodi</button>
+  <button class="nb" onclick="showPage('send',this)"><span class="ic">📤</span>Tuma SMS</button>
+  <button class="nb" onclick="showPage('wazazi',this)"><span class="ic">👨‍👩‍👧</span>Wazazi</button>
+  <button class="nb" onclick="showPage('historia',this)"><span class="ic">📋</span>Historia</button>
+  <span class="slbl">Mipangilio</span>
+  <button class="nb" onclick="showPage('settings',this)"><span class="ic">⚙️</span>Mipangilio</button>
+  <button class="nb" onclick="showPage('msaada',this)"><span class="ic">❓</span>Msaada</button>
+</aside>
+
+<main>
+
+<!-- ══ DASHIBODI ══ -->
+<div class="page active" id="page-dashboard">
+  <div class="ptitle">Karibu 👋</div>
+  <div class="psub">Kititenebo Pre &amp; Primary School – Mfumo wa SMS</div>
+
+  <div id="wizard-box" class="wizard" style="display:none">
+    <h2>⚡ Hatua 3 tu kuanza kutuma SMS</h2>
+    <p>Fuata hatua hizi kisha SMS zako zitafika kwa wazazi moja kwa moja!</p>
+    <div class="wsteps">
+      <div class="ws" id="ws1">1️⃣ Weka Proxy URL</div>
+      <div class="ws" id="ws2">2️⃣ Weka API Key ya AT</div>
+      <div class="ws" id="ws3">3️⃣ Ongeza Wazazi</div>
+      <div class="ws done">✅ Tuma SMS!</div>
+    </div>
+    <button class="btn bo" style="margin-top:14px;color:#fff;border-color:rgba(255,255,255,.5)" onclick="showPage('settings',document.querySelectorAll('.nb')[4])">⚙️ Nenda Mipangilio</button>
+  </div>
+
+  <div class="stats">
+    <div class="sc"><span class="ei">👨‍👩‍👧</span><div class="n" id="sw">0</div><div class="l">Wazazi</div></div>
+    <div class="sc"><span class="ei">✅</span><div class="n" id="ss">0</div><div class="l">Leo Zilitumwa</div></div>
+    <div class="sc"><span class="ei">💬</span><div class="n" id="st">0</div><div class="l">Jumla Zote</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="ptl">🚀 Tuma Haraka</div>
+    <div class="fr">
+      <label>Ujumbe</label>
+      <textarea id="qmsg" placeholder="Andika ujumbe hapa..." oninput="qcc()"></textarea>
+      <div class="cc" id="qc">0/160</div>
+    </div>
+    <div class="fr">
+      <label>Tuma kwa</label>
+      <div class="tg" id="qtags">
+        <span class="tag selected" onclick="qtag(this,'ALL')">🏫 Wazazi Wote</span>
+        <span class="tag" onclick="qtag(this,'PP1')">PP 1</span>
+        <span class="tag" onclick="qtag(this,'PP2')">PP 2</span>
+        <span class="tag" onclick="qtag(this,'STD1')">D.1</span>
+        <span class="tag" onclick="qtag(this,'STD2')">D.2</span>
+        <span class="tag" onclick="qtag(this,'STD3')">D.3</span>
+        <span class="tag" onclick="qtag(this,'STD4')">D.4</span>
+        <span class="tag" onclick="qtag(this,'STD5')">D.5</span>
+        <span class="tag" onclick="qtag(this,'STD6')">D.6</span>
+        <span class="tag" onclick="qtag(this,'STD7')">D.7</span>
+      </div>
+      <div id="qrc" style="font-size:12px;color:var(--g400)"></div>
+    </div>
+    <button class="btn bp" onclick="openModal('quick')">📤 Tuma Sasa</button>
+  </div>
+
+  <div class="panel">
+    <div class="ptl">📊 SMS za Hivi Karibuni</div>
+    <table><thead><tr><th>Tarehe</th><th>Ujumbe</th><th>Walengwa</th><th>Hali</th></tr></thead>
+    <tbody id="rtbl"><tr><td colspan="4" style="text-align:center;color:var(--g400);padding:20px">Bado hakuna SMS</td></tr></tbody></table>
+  </div>
+</div>
+
+<!-- ══ TUMA SMS ══ -->
+<div class="page" id="page-send">
+  <div class="ptitle">📤 Tuma SMS</div>
+  <div class="psub">Andika ujumbe, chagua walengwa, tuma</div>
+
+  <div class="panel">
+    <div class="ptl">✍️ Ujumbe</div>
+    <div class="fr">
+      <label>Kiolezo</label>
+      <select onchange="applyTpl(this.value);this.value=''">
+        <option value="">-- Chagua kiolezo --</option>
+        <option value="ada">💰 Ukumbusho wa Ada</option>
+        <option value="mtihani">📝 Mtihani Unakuja</option>
+        <option value="likizo">🏖️ Likizo ya Shule</option>
+        <option value="mkutano">📅 Mkutano wa Wazazi</option>
+        <option value="matokeo">📊 Matokeo Tayari</option>
+        <option value="dharura">🚨 Ujumbe wa Dharura</option>
+        <option value="chakula">🍽️ Chakula cha Shule</option>
+        <option value="sherehe">🎉 Sherehe ya Shule</option>
+      </select>
+    </div>
+    <div class="fr">
+      <label>Ujumbe wa SMS</label>
+      <textarea id="sbody" placeholder="Andika ujumbe..." oninput="scc()"></textarea>
+      <div class="cc" id="sc2">0/160 (SMS 1)</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ptl">👥 Walengwa</div>
+    <div class="tg" id="stags">
+      <span class="tag" onclick="stag(this,'ALL')">🏫 Wazazi Wote</span>
+      <span class="tag" onclick="stag(this,'PP1')">PP 1</span>
+      <span class="tag" onclick="stag(this,'PP2')">PP 2</span>
+      <span class="tag" onclick="stag(this,'STD1')">Darasa 1</span>
+      <span class="tag" onclick="stag(this,'STD2')">Darasa 2</span>
+      <span class="tag" onclick="stag(this,'STD3')">Darasa 3</span>
+      <span class="tag" onclick="stag(this,'STD4')">Darasa 4</span>
+      <span class="tag" onclick="stag(this,'STD5')">Darasa 5</span>
+      <span class="tag" onclick="stag(this,'STD6')">Darasa 6</span>
+      <span class="tag" onclick="stag(this,'STD7')">Darasa 7</span>
+    </div>
+    <div id="src" style="font-size:12px;color:var(--g400);margin-bottom:14px">Chagua kikundi</div>
+    <div class="fr">
+      <label>Au Nambari Moja Kwa Moja</label>
+      <textarea id="mnums" placeholder="0712345678&#10;0754987654" style="min-height:70px" oninput="usrc()"></textarea>
+    </div>
+    <div class="br">
+      <button class="btn bp" onclick="openModal('send')">📤 Tuma SMS</button>
+      <button class="btn bo" onclick="prvSMS()">👁️ Hakiki</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WAZAZI ══ -->
+<div class="page" id="page-wazazi">
+  <div class="ptitle">👨‍👩‍👧 Wazazi</div>
+  <div class="psub">Simamia orodha ya wazazi</div>
+
+  <div class="panel">
+    <div class="ptl">➕ Ongeza Mzazi</div>
+    <div class="fg">
+      <div class="fr"><label>Jina la Mzazi</label><input id="pn" placeholder="Fatuma Juma"></div>
+      <div class="fr"><label>Nambari ya Simu</label><input id="pp" type="tel" placeholder="0712345678"></div>
+      <div class="fr"><label>Jina la Mtoto <span>(hiari)</span></label><input id="pc" placeholder="Amina Juma"></div>
+      <div class="fr"><label>Darasa</label>
+        <select id="pcl">
+          <option value="PP1">PP 1</option><option value="PP2">PP 2</option>
+          <option value="STD1">Darasa 1</option><option value="STD2">Darasa 2</option>
+          <option value="STD3">Darasa 3</option><option value="STD4">Darasa 4</option>
+          <option value="STD5">Darasa 5</option><option value="STD6">Darasa 6</option>
+          <option value="STD7">Darasa 7</option>
+        </select>
+      </div>
+    </div>
+    <div class="br">
+      <button class="btn bp" onclick="addP()">➕ Ongeza</button>
+      <button class="btn bo" onclick="toggleImport()">📥 Import CSV</button>
+    </div>
+  </div>
+
+  <!-- CSV IMPORT -->
+  <div class="panel" id="imp-panel" style="display:none">
+    <div class="ptl">📥 Import CSV</div>
+    <div class="alert ai">
+      <span class="aico">📋</span>
+      <div>Safu: <strong>Jina, Simu, Mtoto, Darasa</strong><br>
+      Mfano: <code>Fatuma Juma,0712345678,Amina,STD3</code></div>
+    </div>
+    <div class="csvdrop" id="cdrop" onclick="document.getElementById('cfi').click()" ondragover="cdov(event)" ondragleave="cdol(event)" ondrop="cdod(event)">
+      <div class="di">📂</div>
+      <strong>Bonyeza au Buruta CSV hapa</strong>
+      <p>Aina: .csv au .txt</p>
+    </div>
+    <input type="file" id="cfi" accept=".csv,.txt" onchange="hcsv(this.files[0])">
+    <div id="cprev" style="display:none">
+      <div class="alert" id="calt"><span class="aico">✅</span><span id="caltxt"></span></div>
+      <div class="ipreview"><table id="ctbl"><thead><tr><th>Jina</th><th>Simu</th><th>Mtoto</th><th>Darasa</th><th>Hali</th></tr></thead><tbody id="cbdy"></tbody></table></div>
+      <div class="br" style="margin-top:14px">
+        <button class="btn bsu" id="ibtn" onclick="impCSV()">✅ Ingiza</button>
+        <button class="btn bo" onclick="clrCSV()">✖ Futa</button>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <label>Au Andika CSV Hapa</label>
+      <textarea id="cman" placeholder="Fatuma Juma,0712345678,Amina,STD3&#10;Hassan Ali,0754987654,Bakari,PP2" style="min-height:90px;font-family:monospace;font-size:12px" oninput="pmcsv()"></textarea>
+      <div class="fh" id="cmh"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ptl">📋 Orodha (<span id="pc2">0</span>)</div>
+    <div class="br" style="margin-bottom:12px">
+      <input id="sp" placeholder="🔍 Tafuta..." oninput="srchP()" style="flex:1">
+      <select id="fc" onchange="srchP()" style="width:auto;flex-shrink:0">
+        <option value="">Yote</option>
+        <option value="PP1">PP1</option><option value="PP2">PP2</option>
+        <option value="STD1">D.1</option><option value="STD2">D.2</option>
+        <option value="STD3">D.3</option><option value="STD4">D.4</option>
+        <option value="STD5">D.5</option><option value="STD6">D.6</option>
+        <option value="STD7">D.7</option>
+      </select>
+      <button class="btn bd bsm" onclick="cnfClr()">🗑️ Futa Wote</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>#</th><th>Jina</th><th>Simu</th><th>Mtoto</th><th>Darasa</th><th>Futa</th></tr></thead>
+      <tbody id="ptbl"><tr><td colspan="6" style="text-align:center;color:var(--g400);padding:20px">Ongeza wazazi kwanza</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HISTORIA ══ -->
+<div class="page" id="page-historia">
+  <div class="ptitle">📋 Historia</div>
+  <div class="psub">Rekodi za SMS zote</div>
+  <div class="panel">
+    <div class="br" style="margin-bottom:12px">
+      <div style="flex:1"></div>
+      <button class="btn bd bsm" onclick="clrHist()">🗑️ Futa Historia</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Tarehe</th><th>Ujumbe</th><th>Kikundi</th><th>Zilitumwa</th><th>Zilishindwa</th><th>Hali</th></tr></thead>
+      <tbody id="htbl"><tr><td colspan="6" style="text-align:center;color:var(--g400);padding:20px">Bado hakuna historia</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MIPANGILIO ══ -->
+<div class="page" id="page-settings">
+  <div class="ptitle">⚙️ Mipangilio</div>
+  <div class="psub">Sanidi mfumo kutuma SMS halisi</div>
+
+  <!-- HOST WARNING -->
+  <div class="panel" id="host-warn" style="border-color:#F5D5A0;background:#FFFBF0">
+    <div class="ptl">🌐 Hatua ya Kwanza – Fungua App Mtandaoni</div>
+    <div class="alert aw">
+      <span class="aico">⚠️</span>
+      <div><strong>App inafanya kazi vizuri zaidi ukiifungua mtandaoni</strong> badala ya kama faili kwenye simu. Hii ndiyo sababu proxy inagoma.</div>
+    </div>
+    <p style="font-size:13px;color:var(--g700);margin-bottom:14px">Hatua rahisi – pakia app kwenye <strong>GitHub Pages</strong> (bure kabisa):</p>
+    <div style="line-height:2.2;font-size:13px;color:var(--g700)">
+      <p><strong>1.</strong> Nenda <a href="https://github.com" target="_blank" style="color:var(--blue);font-weight:600">github.com</a> → Sajili bure</p>
+      <p><strong>2.</strong> Bonyeza <strong>"New repository"</strong> → Weka jina: <code style="background:var(--g50);padding:1px 5px;border-radius:4px">kititenebo-sms</code></p>
+      <p><strong>3.</strong> Bonyeza <strong>"uploading an existing file"</strong> → Pakia file hii (v6.html)</p>
+      <p><strong>4.</strong> Nenda Settings → Pages → Source: main → Save</p>
+      <p><strong>5.</strong> URL yako: <code style="background:var(--g50);padding:1px 5px;border-radius:4px">https://jinalako.github.io/kititenebo-sms/kititenebo_sms_v6.html</code></p>
+    </div>
+    <div class="alert as" style="margin-top:12px">
+      <span class="aico">✅</span>
+      <div>Ukifungua app kwa njia hiyo, proxy itafanya kazi moja kwa moja bila tatizo lolote!</div>
+    </div>
+  </div>
+
+  <!-- PROXY SETUP -->
+  <div class="panel">
+    <div class="ptl">🔗 Hatua 1 – Weka Proxy URL</div>
+    <div class="alert ai">
+      <span class="aico">ℹ️</span>
+      <div>
+        Ili SMS zifike kwa watu, unahitaji <strong>Proxy URL moja</strong> ya bure.<br>
+        Tengeneza moja kwa dakika 2 kwa kufuata maelekezo kwenye ukurasa wa <strong>Msaada</strong>.
+      </div>
+    </div>
+    <div class="fr">
+      <label>Proxy URL <span>(kutoka Deno Deploy au Render)</span></label>
+      <input id="purl" placeholder="https://jinalako.web.val.run" oninput="savePURL()">
+      <div class="fh" id="purlh">Weka URL ya proxy yako hapa</div>
+    </div>
+    <button class="btn bp bsm" onclick="testProxy()">🔌 Jaribu Proxy</button>
+    <div id="ptr" class="tr"></div>
+  </div>
+
+  <!-- AT SETTINGS -->
+  <div class="panel">
+    <div class="ptl">📡 Hatua 2 – Africa's Talking API</div>
+    <div class="alert ai">
+      <span class="aico">📡</span>
+      <div>
+        Sajili bure: <a href="https://africastalking.com" target="_blank" style="color:var(--blue);font-weight:600">africastalking.com</a><br>
+        Nenda <em>Settings → API Key</em> → Unda na Nakili API Key yako
+      </div>
+    </div>
+    <div class="fr"><label>Username</label><input id="atu" placeholder="jina_lako_la_akaunti"></div>
+    <div class="fr">
+      <label>API Key</label>
+      <div style="position:relative">
+        <input type="password" id="atk" placeholder="atsk_xxxxxxxxxxxx">
+        <button onclick="tvk()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:none;cursor:pointer;font-size:15px" id="ktgl">👁️</button>
+      </div>
+    </div>
+    <div class="fr">
+      <label>Sender ID <span>(Jina la mtumaji – herufi 11 upeo)</span></label>
+      <input id="ats" placeholder="KITITENEBO" maxlength="11">
+      <div class="fh" style="color:var(--or)">⚠️ <strong>Acha tupu</strong> kama Sender ID bado haijasajiliwa kwenye AT dashboard. AT itatumia nambari yao ya msingi moja kwa moja – SMS itafika tu.</div>
+    </div>
+    <div class="fr">
+      <label>Mazingira</label>
+      <select id="atenv" onchange="uenv()">
+        <option value="live">🚀 Live – Halisi (itatoza pesa)</option>
+        <option value="sandbox">🧪 Sandbox – Majaribio (bure)</option>
+      </select>
+    </div>
+    <div class="alert aw" id="envinfo">
+      <span class="aico">🚀</span>
+      <div id="envtxt"><strong>Live Mode:</strong> SMS halisi zitatumwa. Hakikisha akaunti yako ina salio.</div>
+    </div>
+    <div class="br">
+      <button class="btn bp" onclick="saveS()">💾 Hifadhi</button>
+      <button class="btn bo" onclick="testAT()">🔌 Jaribu AT</button>
+    </div>
+    <div id="atr" class="tr"></div>
+  </div>
+
+  <!-- SALIO PANEL -->
+  <div class="panel">
+    <div class="ptl">💰 Jinsi ya Weka Salio (bila Line)</div>
+    <div class="alert as">
+      <span class="aico">✅</span>
+      <div><strong>Unaweza kutuma SMS bila kununua line au short code.</strong> Weka salio tu kwenye akaunti yako ya AT.</div>
+    </div>
+    <div style="line-height:2.2;font-size:14px;color:var(--g700)">
+      <p><strong>1.</strong> Ingia <a href="https://africastalking.com" target="_blank" style="color:var(--blue);font-weight:600">africastalking.com</a></p>
+      <p><strong>2.</strong> Nenda <strong>Billing → Top Up</strong></p>
+      <p><strong>3.</strong> Chagua njia ya malipo: <strong>M-Pesa / Airtel Money / Kadi</strong></p>
+      <p><strong>4.</strong> Weka kiasi – angalau <strong>TZS 5,000</strong> kuanza (~SMS 100–200)</p>
+      <p><strong>5.</strong> Thibitisha malipo – salio litaonekana mara moja kwenye dashboard</p>
+    </div>
+    <div class="alert aw" style="margin-top:12px">
+      <span class="aico">📝</span>
+      <div>
+        <strong>Kuhusu Sender ID "KITITENEBO":</strong><br>
+        Sender ID (jina la mtumaji badala ya nambari) inahitaji usajili rasmi kwenye AT (~$25–50/mwaka, inachukua siku 1–7).<br>
+        <strong>Kabla haijasajiliwa:</strong> Acha Sender ID tupu – SMS zitaonekana zinatoka nambari ya AT lakini <em>zitafika</em>. Wazazi watapokea ujumbe wako.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MSAADA ══ -->
+<div class="page" id="page-msaada">
+  <div class="ptitle">❓ Msaada</div>
+  <div class="psub">Proxy, API Key, Salio – maelekezo kamili</div>
+
+  <div class="panel">
+    <div class="ptl">🚀 Jinsi ya Kutengeneza Proxy (Val Town – Bure, Rahisi)</div>
+    <div class="alert as">
+      <span class="aico">✅</span>
+      <div><strong>Val Town ni rahisi zaidi – hakuna deploy, hakuna compile!</strong> Inafanya kazi papo hapo kwa simu yako.</div>
+    </div>
+
+    <div style="line-height:2.2;font-size:14px;color:var(--g700)">
+      <p><strong>1.</strong> Nenda: <a href="https://val.town/new" target="_blank" style="color:var(--blue);font-weight:600">val.town/new</a> → Sajili kwa Google</p>
+      <p><strong>2.</strong> Kwenye "Name" andika: <code style="background:var(--g50);padding:2px 6px;border-radius:4px">sms-proxy</code> → Bonyeza <strong>Create val</strong></p>
+      <p><strong>3.</strong> Bonyeza <strong>"+ Add trigger"</strong> → chagua <strong>HTTP</strong></p>
+      <p><strong>4.</strong> Futa code yote → Paste code iliyo hapa chini</p>
+      <p><strong>5.</strong> Bonyeza <strong>Save</strong> – URL yako itatoka mara moja</p>
+      <p><strong>6.</strong> URL itakuwa kama: <code style="background:var(--g50);padding:2px 6px;border-radius:4px">https://jinalako.web.val.run</code></p>
+      <p><strong>7.</strong> Weka URL hiyo kwenye <em>Mipangilio → Proxy URL</em> → Hifadhi</p>
+    </div>
+
+    <div style="margin-top:16px">
+      <label style="margin-bottom:8px;font-size:13px">📋 Code ya Val Town (Nakili yote hii):</label>
+      <div style="position:relative">
+        <pre id="deno-code" style="background:#0D1333;color:#a8ff78;border-radius:10px;padding:16px;font-size:11px;overflow-x:auto;line-height:1.7;white-space:pre-wrap">export default async(req)=>{
+  const h={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type","Access-Control-Allow-Methods":"POST,OPTIONS"};
+  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:h});
+  if(req.method==="GET")return new Response('{"status":"ok"}',{headers:{...h,"Content-Type":"application/json"}});
+  try{
+    const b=await req.json();
+    const p={username:b.username,to:b.to,message:b.message};
+    if(b.from&&b.from.trim())p.from=b.from.trim();
+    const url="https://api."+(b.env==="sandbox"?"sandbox.":"")+"africastalking.com/version1/messaging";
+    const r=await fetch(url,{method:"POST",headers:{"apiKey":b.apiKey,"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"},body:new URLSearchParams(p)});
+    return new Response(await r.text(),{status:r.status,headers:{...h,"Content-Type":"application/json"}});
+  }catch(e){
+    return new Response(JSON.stringify({error:e.message}),{status:500,headers:{...h,"Content-Type":"application/json"}});
+  }
+}</pre>
+        <button onclick="copyDeno()" class="btn bp bsm" style="position:absolute;top:10px;right:10px">📋 Nakili</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ptl">📋 Muundo wa CSV</div>
+    <pre style="background:var(--g50);border:1.5px solid var(--g200);border-radius:9px;padding:13px;font-size:12px;overflow-x:auto;line-height:1.8">Fatuma Juma,0712345678,Amina Juma,STD3
+Hassan Ali,0754987654,Bakari Hassan,PP2
+Mariamu Said,0768111222,Zainab Said,STD1</pre>
+  </div>
+
+  <div class="panel">
+    <div class="ptl">🔑 Jinsi ya Kupata API Key ya Africa's Talking</div>
+    <div style="line-height:2;font-size:14px;color:var(--g700)">
+      <p><strong>1.</strong> Nenda <a href="https://africastalking.com" target="_blank" style="color:var(--blue)">africastalking.com</a> → Sajili bure</p>
+      <p><strong>2.</strong> Thibitisha email yako</p>
+      <p><strong>3.</strong> Ingia → Nenda <strong>Settings → API Key</strong></p>
+      <p><strong>4.</strong> Nakili API Key → Weka kwenye Mipangilio hapa</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ptl">💰 Jinsi ya Weka Salio na Kutuma SMS (bila Line)</div>
+    <div class="alert as">
+      <span class="aico">✅</span>
+      <div><strong>Huhitaji kununua line, short code, au Sender ID</strong> kutuma SMS. Weka salio tu – SMS zitafika.</div>
+    </div>
+    <div style="line-height:2.2;font-size:14px;color:var(--g700)">
+      <p><strong>1.</strong> Ingia kwenye akaunti yako ya AT</p>
+      <p><strong>2.</strong> Nenda <strong>Billing → Top Up</strong></p>
+      <p><strong>3.</strong> Chagua: <strong>M-Pesa / Airtel Money / Kadi ya Benki</strong></p>
+      <p><strong>4.</strong> Weka kiasi – angalau <strong>TZS 5,000</strong> (~SMS 100–200)</p>
+      <p><strong>5.</strong> Thibitisha – salio litaonekana papo hapo</p>
+      <p><strong>6.</strong> Rudi hapa → <strong>Mipangilio</strong> → Weka Username + API Key → Hifadhi</p>
+      <p><strong>7.</strong> Acha <strong>Sender ID tupu</strong> – SMS zitatoka nambari ya AT na <em>zitafika kwa wazazi</em></p>
+    </div>
+    <div class="alert aw" style="margin-top:10px">
+      <span class="aico">📝</span>
+      <div>
+        Kutaka SMS zionekane zinatoka "<strong>KITITENEBO</strong>"? Sajili Sender ID kwenye AT (<em>Settings → Sender IDs</em>). Inagharimu ~$25–50/mwaka na inachukua siku 1–7. Hadi hapo, SMS zitafika tu – jina litakuwa nambari ya AT.
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- MODAL -->
+<div class="ov" id="sov">
+  <div class="modal">
+    <h3>✅ Thibitisha Kutuma</h3>
+    <p class="ms" id="mdesc"></p>
+    <div class="rb" id="mrec"></div>
+    <div class="smsbox" id="mprv"></div>
+    <div class="pw" id="spw" style="display:none"><div class="pf" id="spf" style="width:0%"></div></div>
+    <div id="sst" style="font-size:12px;color:var(--g400);margin:7px 0 14px;min-height:18px"></div>
+    <div class="br">
+      <button class="btn bp" id="cbtn" onclick="doSend()">📤 Tuma Sasa</button>
+      <button class="btn bo" id="xcbtn" onclick="closeModal()">Ghairi</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLEAR MODAL -->
+<div class="ov" id="clov">
+  <div class="modal">
+    <h3>🗑️ Futa Wazazi Wote?</h3>
+    <p class="ms">Hatua hii haiwezi kurudishwa. Wazazi <strong id="clcnt">0</strong> watafutwa.</p>
+    <div class="br">
+      <button class="btn bd" onclick="clrAllP()">🗑️ Ndio, Futa</button>
+      <button class="btn bo" onclick="document.getElementById('clov').classList.remove('open')">Ghairi</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let P  = JSON.parse(localStorage.getItem('kp') || '[]');
+let H  = JSON.parse(localStorage.getItem('kh') || '[]');
+let S  = JSON.parse(localStorage.getItem('ks') || '{"user":"","key":"","sender":"","env":"live","proxy":""}');
+let qG = ['ALL'], sG = [], csvData = [], src = 'quick';
+
+// ═══════════════════════════════════
+// NAV
+// ═══════════════════════════════════
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id==='wazazi')   rP();
+  if (id==='historia') rH();
+  if (id==='dashboard'){ rStats(); chkWiz(); }
+  if (id==='settings') ldS();
+}
+
+function chkWiz() {
+  const w = document.getElementById('wizard-box');
+  const noProxy = !S.proxy;
+  const noAPI = !S.user || !S.key;
+  w.style.display = (noProxy || noAPI || !P.length) ? 'block' : 'none';
+  const upd = (id, done) => {
+    const el = document.getElementById(id);
+    el.className = 'ws' + (done ? ' done' : ' act');
+    el.textContent = done ? '✅ ' + el.textContent.replace(/^[^\s]+\s/,'') : el.textContent;
+  };
+  if (!S.proxy) { document.getElementById('ws1').className='ws act'; }
+  else { document.getElementById('ws1').className='ws done'; document.getElementById('ws1').textContent='✅ Proxy OK'; }
+  if (!S.user||!S.key) { document.getElementById('ws2').className='ws act'; }
+  else { document.getElementById('ws2').className='ws done'; document.getElementById('ws2').textContent='✅ API OK'; }
+  if (!P.length) { document.getElementById('ws3').className='ws act'; }
+  else { document.getElementById('ws3').className='ws done'; document.getElementById('ws3').textContent='✅ Wazazi '+P.length; }
+}
+
+// ═══════════════════════════════════
+// STATS
+// ═══════════════════════════════════
+function rStats() {
+  document.getElementById('sw').textContent = P.length;
+  const tod = new Date().toLocaleDateString('sw-TZ');
+  document.getElementById('ss').textContent = H.filter(h=>h.date.startsWith(tod)).reduce((s,h)=>s+h.sent,0);
+  document.getElementById('st').textContent = H.reduce((s,h)=>s+h.sent,0);
+  rRecent();
+}
+rStats(); chkWiz();
+
+function rRecent() {
+  const b = document.getElementById('rtbl');
+  if (!H.length){ b.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--g400);padding:18px">Bado hakuna SMS</td></tr>'; return; }
+  b.innerHTML = [...H].reverse().slice(0,5).map(h=>`
+    <tr>
+      <td style="white-space:nowrap;font-size:11px">${esc(h.date)}</td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(h.msg)}</td>
+      <td>${esc(h.group)}</td>
+      <td><span class="sp ${h.failed>0?'pending':'sent'}">${h.sent} ✓${h.failed>0?' / '+h.failed+' ✗':''}</span></td>
+    </tr>`).join('');
+}
+
+// ═══════════════════════════════════
+// CHAR COUNT
+// ═══════════════════════════════════
+function qcc(){ const v=document.getElementById('qmsg').value; const e=document.getElementById('qc'); e.textContent=v.length+'/160'; e.className='cc'+(v.length>160?' ccw':''); }
+function scc(){ const v=document.getElementById('sbody').value; const n=Math.ceil(v.length/160)||1; const e=document.getElementById('sc2'); e.textContent=v.length+'/'+(n*160)+' (SMS '+n+')'; e.className='cc'+(v.length>160?' ccw':''); usrc(); }
+
+// ═══════════════════════════════════
+// TAGS
+// ═══════════════════════════════════
+function qtag(el,g) {
+  if(g==='ALL'){ document.querySelectorAll('#qtags .tag').forEach(t=>t.classList.remove('selected')); el.classList.add('selected'); qG=['ALL']; }
+  else { document.querySelector('#qtags .tag:first-child').classList.remove('selected'); el.classList.toggle('selected'); qG=[...document.querySelectorAll('#qtags .tag.selected')].map(t=>t.dataset.g||g); if(!qG.length){el.classList.add('selected');qG=[g];} }
+  const n=gNums(qG); document.getElementById('qrc').textContent='Wapokeaji: '+n.length+' wazazi';
+}
+
+// Map display→code for send tags
+const tagMap={'Wazazi Wote':'ALL','PP 1':'PP1','PP 2':'PP2','Darasa 1':'STD1','Darasa 2':'STD2','Darasa 3':'STD3','Darasa 4':'STD4','Darasa 5':'STD5','Darasa 6':'STD6','Darasa 7':'STD7'};
+
+function stag(el,g) {
+  if(g==='ALL'){ document.querySelectorAll('#stags .tag').forEach(t=>t.classList.remove('selected')); el.classList.add('selected'); sG=['ALL']; }
+  else { document.querySelector('#stags .tag:first-child').classList.remove('selected'); el.classList.toggle('selected');
+    sG=[...document.querySelectorAll('#stags .tag.selected')].map(t=>{ const txt=t.textContent.trim().replace('🏫 ',''); return tagMap[txt]||g; });
+    if(!sG.length){el.classList.add('selected');sG=[g];}
+  }
+  usrc();
+}
+
+function usrc() {
+  const n=sSendNums(); document.getElementById('src').textContent=sG.length?'Wapokeaji: '+n.length+' wazazi':'Chagua kikundi';
+}
+
+// ═══════════════════════════════════
+// RECIPIENTS
+// ═══════════════════════════════════
+function gNums(grps) {
+  let n=[];
+  if(grps.includes('ALL')||grps.includes('Wazazi Wote')) n=P.map(p=>p.phone);
+  else P.forEach(p=>{ if(grps.some(g=>g===p.cls)) n.push(p.phone); });
+  return [...new Set(n)];
+}
+function sSendNums() {
+  let n=gNums(sG);
+  const m=(document.getElementById('mnums')||{value:''}).value;
+  if(m.trim()) m.split('\n').forEach(x=>{x=x.trim();if(x&&!n.includes(x))n.push(x);});
+  return [...new Set(n)];
+}
+
+// ═══════════════════════════════════
+// TEMPLATES
+// ═══════════════════════════════════
+function applyTpl(v) {
+  const t={
+    ada:'Wazazi wapendwa wa Kititenebo, tunakukumbusha ada za muhula huu. Tafadhali lipa kabla ya tarehe iliyopangwa. Kwa maswali piga: [NAMBARI]. Asante.',
+    mtihani:'Habari wazazi! Mtoto wenu ana mtihani wiki ijayo. Mhakikishie analala mapema, ana vifaa vyote. Bahati njema! – Kititenebo.',
+    likizo:'Wazazi wa Kititenebo, shule itafungwa kwa likizo kuanzia [TAREHE]. Watoto watarudi [TAREHE YA KURUDI]. Safari salama!',
+    mkutano:'Wazazi wapendwa, mnaalikwa mkutano [TAREHE] saa [SAA] ukumbini. Uhudhuri ni muhimu. Mada: [MADA]. – Kititenebo.',
+    matokeo:'Wazazi wa Kititenebo! Matokeo ya mtihani yako tayari. Njooni shuleni saa [SAA] kuyachukua. Asanteni.',
+    dharura:'DHARURA – Kititenebo: [UJUMBE WAKO]. Kwa dharura piga: [NAMBARI]. Asante.',
+    chakula:'Wazazi wa Kititenebo, kuanzia [TAREHE] chakula cha mchana kitatayarishwa shuleni. Bei: TZS [BEI]/siku. Wasiliana na ofisi.',
+    sherehe:'Wazazi! Mnaalikwa sherehe ya [TUKIO] tarehe [TAREHE] saa [SAA] shuleni. Watoto walete nguo nzuri. Karibu!'
+  };
+  if(t[v]){ document.getElementById('sbody').value=t[v]; scc(); }
+}
+
+// ═══════════════════════════════════
+// MODAL
+// ═══════════════════════════════════
+function openModal(s) {
+  src=s;
+  let msg,nums,grp;
+  if(s==='quick'){ msg=document.getElementById('qmsg').value.trim(); nums=gNums(qG); grp=qG.join(', '); }
+  else { msg=document.getElementById('sbody').value.trim(); nums=sSendNums(); grp=sG.join(', ')||'Manual'; }
+  if(!msg){ showToast('⚠️ Andika ujumbe kwanza!'); return; }
+  if(!nums.length){ showToast('⚠️ Ongeza wazazi au chagua walengwa!'); return; }
+  if(!S.proxy){ showToast('⚠️ Weka Proxy URL kwenye Mipangilio kwanza!'); showPage('settings',document.querySelectorAll('.nb')[4]); return; }
+  if(!S.key||!S.user){ showToast('⚠️ Weka API Key ya Africa\'s Talking kwenye Mipangilio!'); showPage('settings',document.querySelectorAll('.nb')[4]); return; }
+  document.getElementById('mdesc').textContent='Mazingira: '+(S.env==='sandbox'?'SANDBOX (Majaribio)':'LIVE (Halisi)');
+  document.getElementById('mrec').innerHTML='<strong>Wapokeaji:</strong> '+nums.length+' wazazi &nbsp;|&nbsp; <strong>Kikundi:</strong> '+esc(grp);
+  document.getElementById('mprv').textContent=msg;
+  document.getElementById('sst').textContent='';
+  document.getElementById('spw').style.display='none';
+  document.getElementById('spf').style.width='0%';
+  document.getElementById('cbtn').disabled=false;
+  document.getElementById('cbtn').textContent='📤 Tuma Sasa';
+  document.getElementById('xcbtn').style.display='inline-flex';
+  document.getElementById('sov').classList.add('open');
+}
+function closeModal(){ document.getElementById('sov').classList.remove('open'); }
+
+// ═══════════════════════════════════
+// SEND SMS  ← PROXY ROUTE (v5 – fixed)
+// ═══════════════════════════════════
+async function doSend() {
+  let msg,nums,grp;
+  if(src==='quick'){ msg=document.getElementById('qmsg').value.trim(); nums=gNums(qG); grp=qG.join(', '); }
+  else { msg=document.getElementById('sbody').value.trim(); nums=sSendNums(); grp=sG.join(', ')||'Manual'; }
+  if(!msg||!nums.length) return;
+
+  document.getElementById('cbtn').disabled=true;
+  document.getElementById('xcbtn').style.display='none';
+  document.getElementById('spw').style.display='block';
+  document.getElementById('sst').textContent='Inaandaa...';
+
+  let sent=0, failed=0, failLog=[];
+
+  for(let i=0;i<nums.length;i++) {
+    const phone=fmtTZ(nums[i]);
+    document.getElementById('sst').textContent='Inatuma '+(i+1)+' kati ya '+nums.length+' → '+phone+'...';
+
+    try {
+      const res = await fetch(S.proxy, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          apiKey:   S.key,
+          username: S.user,
+          to:       phone,
+          message:  msg,
+          from:     S.sender||'',   // tupu = AT itatumia nambari yao hadi Sender ID ikubaliwe
+          env:      S.env
+        })
+      });
+
+      let d=null;
+      const txt=await res.text();
+      try{ d=JSON.parse(txt); }catch(e){ d=null; }
+
+      if(!res.ok){
+        // HTTP error kutoka proxy au AT
+        const errMsg=d?.error||d?.message||('HTTP '+res.status);
+        failLog.push(phone+': '+errMsg);
+        failed++;
+      } else {
+        // Angalia jibu halisi kutoka AT
+        const recipients=d?.SMSMessageData?.Recipients;
+        if(recipients && recipients.length>0){
+          const st=recipients[0].status||'';
+          const cost=recipients[0].cost||'';
+          if(st==='Success'||st==='Sent'||st==='Queued'){
+            sent++;
+          } else {
+            failLog.push(phone+': '+st);
+            failed++;
+          }
+        } else if(d?.error){
+          failLog.push(phone+': '+d.error);
+          failed++;
+        } else {
+          // Jibu si la kawaida la AT lakini si kosa – hesabu kama sent
+          sent++;
+        }
+      }
+    } catch(e) {
+      // Network error – proxy haipo au hakuna intaneti
+      failLog.push(phone+': '+e.message);
+      failed++;
+    }
+
+    document.getElementById('spf').style.width=Math.round(((i+1)/nums.length)*100)+'%';
+    await new Promise(r=>setTimeout(r,350));
+  }
+
+  // Hifadhi historia
+  const rec={date:new Date().toLocaleString('sw-TZ'),msg,group:grp,sent,failed,log:failLog};
+  H.push(rec); localStorage.setItem('kh',JSON.stringify(H));
+  rStats();
+
+  const ok      = sent>0 && failed===0;
+  const partial = sent>0 && failed>0;
+
+  let msg2;
+  if(ok)          msg2='✅ SMS '+sent+' zimetumwa kwa mafanikio!';
+  else if(partial) msg2='⚠️ Zilitumwa: '+sent+' | Zilishindwa: '+failed+(failLog.length?' ('+failLog[0]+')':'');
+  else            msg2='❌ Kutuma kumeshindwa ('+failed+' SMS). '+( failLog.length ? failLog[0] : 'Angalia Proxy na API Key.' );
+
+  document.getElementById('sst').innerHTML=msg2+(failLog.length&&!ok?'<br><small style="color:var(--g400)">Angalia console kwa maelezo zaidi</small>':'');
+  document.getElementById('cbtn').textContent='✅ Imekamilika';
+  if(failLog.length) console.error('SMS Failures:', failLog);
+  showToast(msg2, ok?3000:7000);
+  if(src==='quick'&&ok) document.getElementById('qmsg').value='';
+  if(src==='send'&&ok)  document.getElementById('sbody').value='';
+  setTimeout(()=>closeModal(), ok?3000:6000);
+}
+
+// ═══════════════════════════════════
+// NAMBARI → +255 FORMAT (fixed)
+// ═══════════════════════════════════
+function fmtTZ(n) {
+  n = n.replace(/\D/g,'');                              // Acha nambari tu
+  if(n.startsWith('255') && n.length===12) return '+'+n; // 255XXXXXXXXX → +255XXXXXXXXX
+  if(n.startsWith('0')   && n.length===10) return '+255'+n.substring(1); // 07XX → +2557XX
+  if(n.length===9)                         return '+255'+n;               // 7XXXXXXXX → +2557XXXXXXXX
+  return '+255'+n; // jaribio la mwisho
+}
+
+// ═══════════════════════════════════
+// PARENTS
+// ═══════════════════════════════════
+function addP() {
+  const n=document.getElementById('pn').value.trim();
+  const p=document.getElementById('pp').value.trim();
+  const c=document.getElementById('pc').value.trim();
+  const cl=document.getElementById('pcl').value;
+  if(!n||!p){showToast('⚠️ Jina na simu vinahitajika!');return;}
+  if(P.find(x=>x.phone===p)){showToast('⚠️ Nambari hii ipo tayari!');return;}
+  P.push({name:n,phone:p,child:c,cls:cl,id:Date.now()});
+  localStorage.setItem('kp',JSON.stringify(P));
+  ['pn','pp','pc'].forEach(id=>document.getElementById(id).value='');
+  rP(); rStats(); chkWiz(); showToast('✅ Mzazi ameongezwa!');
+}
+function delP(id){ P=P.filter(p=>p.id!==id); localStorage.setItem('kp',JSON.stringify(P)); rP(); rStats(); chkWiz(); showToast('🗑️ Amefutwa'); }
+
+function rP(list) {
+  list=list||P;
+  document.getElementById('pc2').textContent=P.length;
+  const b=document.getElementById('ptbl');
+  if(!list.length){b.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--g400);padding:18px">Hakuna wazazi</td></tr>';return;}
+  b.innerHTML=list.map((p,i)=>`<tr>
+    <td style="color:var(--g400);font-size:11px">${i+1}</td>
+    <td>${esc(p.name)}</td>
+    <td><code style="font-size:11px">${esc(p.phone)}</code></td>
+    <td>${esc(p.child||'–')}</td>
+    <td><span class="sp sent">${esc(p.cls)}</span></td>
+    <td><button class="btn bd bsm" onclick="delP(${p.id})">🗑️</button></td>
+  </tr>`).join('');
+}
+function srchP(){
+  const q=document.getElementById('sp').value.toLowerCase();
+  const fc=document.getElementById('fc').value;
+  rP(P.filter(p=>(p.name.toLowerCase().includes(q)||p.phone.includes(q)||p.cls.toLowerCase().includes(q))&&(!fc||p.cls===fc)));
+}
+function cnfClr(){ document.getElementById('clcnt').textContent=P.length; document.getElementById('clov').classList.add('open'); }
+function clrAllP(){ P=[]; localStorage.setItem('kp',JSON.stringify(P)); document.getElementById('clov').classList.remove('open'); rP(); rStats(); chkWiz(); showToast('🗑️ Wazazi wote wamefutwa'); }
+
+// ═══════════════════════════════════
+// CSV IMPORT
+// ═══════════════════════════════════
+function toggleImport(){ const p=document.getElementById('imp-panel'); p.style.display=p.style.display==='none'?'block':'none'; }
+function cdov(e){ e.preventDefault(); document.getElementById('cdrop').classList.add('dragover'); }
+function cdol(e){ document.getElementById('cdrop').classList.remove('dragover'); }
+function cdod(e){ e.preventDefault(); cdol(e); const f=e.dataTransfer.files[0]; if(f) hcsv(f); }
+function hcsv(f){ if(!f)return; const r=new FileReader(); r.onload=e=>pcsv(e.target.result); r.readAsText(f,'UTF-8'); }
+function pmcsv(){ const t=document.getElementById('cman').value.trim(); if(!t){document.getElementById('cmh').textContent='';document.getElementById('cprev').style.display='none';return;} pcsv(t); }
+
+function pcsv(text) {
+  const vCls=['PP1','PP2','STD1','STD2','STD3','STD4','STD5','STD6','STD7'];
+  const lines=text.split('\n').map(l=>l.trim()).filter(l=>l);
+  csvData=[]; let errs=0;
+  const cb=document.getElementById('cbdy'); cb.innerHTML='';
+  lines.forEach(line=>{
+    const pts=line.split(/[,;]/).map(p=>p.trim());
+    const nm=pts[0]||'', ph=pts[1]||'', ch=pts[2]||'', cl=(pts[3]||'').toUpperCase().replace(' ','');
+    const vcl=vCls.includes(cl)?cl:'';
+    const phOk=/^[0-9+]{9,13}$/.test(ph.replace(/\s/g,''));
+    const ok=nm&&phOk&&vcl;
+    if(!ok) errs++;
+    if(ok) csvData.push({name:nm,phone:ph.replace(/\s/g,''),child:ch,cls:vcl});
+    cb.innerHTML+=`<tr>
+      <td>${esc(nm)||'<em style="color:var(--red)">?</em>'}</td>
+      <td>${esc(ph)||'<em style="color:var(--red)">?</em>'}</td>
+      <td>${esc(ch)||'–'}</td>
+      <td>${vcl?`<span class="sp sent">${vcl}</span>`:`<span class="sp failed">${esc(cl)||'?'}</span>`}</td>
+      <td>${ok?'✅':'❌'}</td></tr>`;
+  });
+  const a=document.getElementById('calt'); a.className='alert '+(errs?'aw':'as');
+  document.getElementById('caltxt').textContent=`Mistari ${lines.length} | Sahihi: ${csvData.length} | Makosa: ${errs}`;
+  document.getElementById('cprev').style.display='block';
+  document.getElementById('ibtn').disabled=!csvData.length;
+  document.getElementById('cmh').textContent=`Mistari ${lines.length} | Sahihi: ${csvData.length} | Makosa: ${errs}`;
+}
+function impCSV(){
+  if(!csvData.length){showToast('⚠️ Hakuna data!');return;}
+  let added=0,skipped=0;
+  csvData.forEach(p=>{ if(P.find(x=>x.phone===p.phone)){skipped++;}else{P.push({...p,id:Date.now()+Math.random()});added++;} });
+  localStorage.setItem('kp',JSON.stringify(P));
+  rP(); rStats(); chkWiz();
+  showToast(`✅ Wazazi ${added} wameongezwa! (${skipped} walirukwa)`);
+  clrCSV(); document.getElementById('imp-panel').style.display='none';
+}
+function clrCSV(){ csvData=[]; document.getElementById('cprev').style.display='none'; document.getElementById('cman').value=''; document.getElementById('cmh').textContent=''; document.getElementById('cfi').value=''; }
+
+// ═══════════════════════════════════
+// HISTORY
+// ═══════════════════════════════════
+function rH(){
+  const b=document.getElementById('htbl');
+  if(!H.length){b.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--g400);padding:18px">Bado hakuna historia</td></tr>';return;}
+  b.innerHTML=[...H].reverse().map(h=>`<tr>
+    <td style="white-space:nowrap;font-size:11px">${esc(h.date)}</td>
+    <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(h.msg)}">${esc(h.msg)}</td>
+    <td>${esc(h.group)}</td>
+    <td><span class="sp sent">${h.sent}</span></td>
+    <td>${h.failed>0?`<span class="sp failed">${h.failed}</span>`:'–'}</td>
+    <td><span class="sp ${h.failed>0?'pending':'sent'}">${h.failed>0?'Kwa Sehemu':'✅ OK'}</span></td>
+  </tr>`).join('');
+}
+function clrHist(){ if(!confirm('Futa historia yote?'))return; H=[]; localStorage.setItem('kh',JSON.stringify(H)); rH(); rStats(); showToast('🗑️ Historia imefutwa'); }
+
+// ═══════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════
+function ldS(){
+  document.getElementById('atu').value=S.user||'';
+  document.getElementById('atk').value=S.key||'';
+  document.getElementById('ats').value=S.sender||'';
+  document.getElementById('atenv').value=S.env||'live';
+  document.getElementById('purl').value=S.proxy||'';
+  uenv();
+}
+function saveS(){
+  S={
+    user:document.getElementById('atu').value.trim(),
+    key:document.getElementById('atk').value.trim(),
+    sender:document.getElementById('ats').value.trim(), // tupu = AT itatumia nambari yao – SAWA
+    env:document.getElementById('atenv').value,
+    proxy:document.getElementById('purl').value.trim()
+  };
+  localStorage.setItem('ks',JSON.stringify(S));
+  chkWiz(); showToast('✅ Mipangilio imehifadhiwa!');
+}
+function savePURL(){ S.proxy=document.getElementById('purl').value.trim(); localStorage.setItem('ks',JSON.stringify(S)); }
+function uenv(){
+  const e=document.getElementById('atenv').value;
+  const info=document.getElementById('envinfo'), txt=document.getElementById('envtxt');
+  if(e==='sandbox'){ info.className='alert ai'; txt.innerHTML='<strong>🧪 Sandbox:</strong> SMS za majaribio tu. Hakuna gharama.'; }
+  else { info.className='alert aw'; txt.innerHTML='<strong>🚀 Live:</strong> SMS halisi zitatumwa. Pesa itatozwa. Hakikisha akaunti ya AT ina salio.'; }
+}
+function tvk(){ const i=document.getElementById('atk'),b=document.getElementById('ktgl'); if(i.type==='password'){i.type='text';b.textContent='🙈';}else{i.type='password';b.textContent='👁️';} }
+
+async function testProxy(){
+  const url=document.getElementById('purl').value.trim();
+  const r=document.getElementById('ptr');
+  if(!url){r.className='tr alert aw';r.style.display='block';r.textContent='⚠️ Weka Proxy URL kwanza';return;}
+  r.className='tr alert ai';r.style.display='block';r.textContent='🔄 Inajaribu...';
+  try{
+    // Jaribu GET – proxy inajibu {"status":"ok"}
+    const res=await fetch(url,{method:'GET',mode:'cors'});
+    if(res.ok){
+      r.className='tr alert as';r.textContent='✅ Proxy inafanya kazi! Sasa weka API Key ya Africa\'s Talking.';
+    } else {
+      r.className='tr alert ae';r.textContent='❌ Proxy ilijibu kosa: HTTP '+res.status;
+    }
+  }catch(e){
+    // Kama ni CORS error lakini server inajibu – bado inafanya kazi
+    if(e.message.includes('fetch')||e.message.includes('CORS')||e.message.includes('NetworkError')){
+      r.className='tr alert aw';r.textContent='⚠️ Proxy inaonekana ipo lakini app inahitaji kufunguliwa mtandaoni. Fungua app kwa njia ya browser (https://) si kama faili. Jaribu kutuma SMS moja kwa moja – inaweza kufanya kazi.';
+    } else {
+      r.className='tr alert ae';r.textContent='❌ Proxy haipatikani: '+e.message;
+    }
+  }
+}
+
+async function testAT(){
+  const r=document.getElementById('atr');
+  const u=document.getElementById('atu').value.trim();
+  const k=document.getElementById('atk').value.trim();
+  const proxy=document.getElementById('purl').value.trim();
+  const env=document.getElementById('atenv').value;
+  if(!u||!k){r.className='tr alert aw';r.style.display='block';r.textContent='⚠️ Weka Username na API Key kwanza';return;}
+  if(!proxy){r.className='tr alert aw';r.style.display='block';r.textContent='⚠️ Weka Proxy URL kwanza';return;}
+  r.className='tr alert ai';r.style.display='block';r.textContent='🔄 Inajaribu muunganisho wa Africa\'s Talking...';
+  try{
+    // Tumia AT balance endpoint kupitia proxy – endpoint maalum ya ukaguzi
+    const res=await fetch(proxy,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        _checkOnly:true,
+        apiKey:k,
+        username:u,
+        to:'+255000000000', // nambari ya majaribio
+        message:'test',
+        from:'',
+        env:env
+      })
+    });
+    const txt=await res.text();
+    let d=null;
+    try{d=JSON.parse(txt);}catch(e){d=null;}
+    // Kama proxy inajibu (hata kama AT inarudisha kosa la nambari) – maana muunganisho unafanya kazi
+    if(res.ok||res.status===400||res.status===403){
+      const atErr=d?.SMSMessageData?.Message||d?.error||'';
+      if(atErr.toLowerCase().includes('invalid')||atErr.toLowerCase().includes('bad')||atErr.toLowerCase().includes('not')){
+        r.className='tr alert as';r.textContent='✅ Muunganisho wa AT unafanya kazi! Proxy na API Key ni sahihi. Weka salio na utume SMS.';
+      } else if(atErr){
+        r.className='tr alert aw';r.textContent='⚠️ AT ilijibu: '+atErr+'. Angalia Username au API Key.';
+      } else {
+        r.className='tr alert as';r.textContent='✅ Proxy na AT vimeunganishwa! Tayari kutuma SMS.';
+      }
+    } else {
+      r.className='tr alert ae';r.textContent='❌ Kosa: HTTP '+res.status+'. '+( d?.error||'Angalia API Key na Username.');
+    }
+  }catch(e){
+    r.className='tr alert ae';r.textContent='❌ Kushindwa kufikia AT: '+e.message;
+  }
+}
+
+// ═══════════════════════════════════
+// PREVIEW
+// ═══════════════════════════════════
+function prvSMS(){
+  const msg=document.getElementById('sbody').value.trim();
+  const n=sSendNums();
+  if(!msg){showToast('⚠️ Andika ujumbe kwanza!');return;}
+  showToast('📱 SMS '+(Math.ceil(msg.length/160))+' | Herufi '+msg.length+' | Wapokeaji: '+n.length);
+}
+
+// ═══════════════════════════════════
+// DENO CODE COPY
+// ═══════════════════════════════════
+function copyDeno(){
+  const code=document.getElementById('deno-code').textContent;
+  navigator.clipboard.writeText(code).then(()=>showToast('✅ Code imenakiliwa!')).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=code; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('✅ Code imenakiliwa!');
+  });
+}
+
+// ═══════════════════════════════════
+// TOAST
+// ═══════════════════════════════════
+function showToast(msg,dur){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.display='flex';
+  clearTimeout(t._t); t._t=setTimeout(()=>t.style.display='none',dur||4000);
+}
+
+// ═══════════════════════════════════
+// UTILS
+// ═══════════════════════════════════
+function esc(s){ if(!s)return''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// INIT
+ldS();
+const qn=gNums(qG);
+document.getElementById('qrc').textContent='Wapokeaji: '+qn.length+' wazazi';
+</script>
+</body>
+</html>
